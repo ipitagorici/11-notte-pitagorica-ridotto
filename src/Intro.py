@@ -45,25 +45,35 @@ def pythagorean_points(rng, n):
     lo, hi = points.min(axis=0), points.max(axis=0)
     points -= (lo + hi) / 2
     points *= min(6.4 / (hi[1] - lo[1]), 12.0 / (hi[0] - lo[0]))
+    # keep the half-diagonal inside the 8-unit-tall frame so the figure
+    # stays fully visible while it spins
+    max_r = np.max(np.linalg.norm(points, axis=1))
+    points *= min(1.0, 3.8 / max_r)
     return points
 
 
 class LogoWaveLoop(Scene):
     """Pre-show loop: dots appear in a wave, drift and sparkle, form a
-    Pythagorean figure, dash to the center and explode into the logo,
-    which then dissolves back into dots at the starting positions so the
-    animation can loop seamlessly."""
+    Pythagorean figure, spin it up, dash to the center and explode into
+    the logo, which then dissolves back into dots at the starting
+    positions so the animation can loop seamlessly."""
 
     def construct(self):
+        N_STARS = 300
+        STARS_APPEARANCE_DURATION = 15.0
+        SPIN_STARTING_SPEED = 0.1  # revolutions per second
+        SPIN_ENDING_SPEED = 3.0    # revolutions per second
+        SPIN_DURATION = 10.0
+        MOVING_DURATION = 15.0
+
         rng = np.random.default_rng(7)
         frame_x, frame_y = 6.9, 3.9
-        n_dots = 260
 
         logo = ImageMobject("imgs/pitagorici-aps-logo.png")
         logo.set_height(4.6)
 
         positions = rng.uniform(
-            [-frame_x, -frame_y, 0], [frame_x, frame_y, 0], size=(n_dots, 3)
+            [-frame_x, -frame_y, 0], [frame_x, frame_y, 0], size=(N_STARS, 3)
         )
         palette = [YELLOW_C, GOLD_C, BLUE_C, TEAL_C, WHITE]
         dots = VGroup(*[Dot(p, radius=float(rng.uniform(0.03, 0.065))) for p in positions])
@@ -77,21 +87,21 @@ class LogoWaveLoop(Scene):
             LaggedStart(
                 *[FadeIn(d, scale=0.2) for d in dots_sorted],
                 lag_ratio=0.85,
-                run_time=8.0,
+                run_time=STARS_APPEARANCE_DURATION,
             )
         )
         self.wait(0.8)
 
         # --- 2. floating drift: traveling wave of gentle motion ---
-        drift_targets = positions + rng.uniform(-0.45, 0.45, (n_dots, 3))
+        drift_targets = positions + rng.uniform(-0.45, 0.45, (N_STARS, 3))
         self.play(
             *[d.animate.move_to(t) for d, t in zip(dots, drift_targets)],
-            run_time=6.0,
+            run_time=MOVING_DURATION,
             lag_ratio=0.1,
         )
 
         # --- 3. sparkle: staggered twinkle pulses ---
-        twinkling = rng.choice(n_dots, 120, replace=False)
+        twinkling = rng.choice(N_STARS, 120, replace=False)
         self.play(
             LaggedStart(
                 *[ScaleInPlace(dots[i], scale_factor=2.0) for i in twinkling],
@@ -101,10 +111,10 @@ class LogoWaveLoop(Scene):
         )
 
         # --- 4. the Pythagorean figure ---
-        figure = pythagorean_points(rng, n_dots)
+        figure = pythagorean_points(rng, N_STARS)
         dot_angles = np.arctan2(drift_targets[:, 1], drift_targets[:, 0])
         fig_angles = np.arctan2(figure[:, 1], figure[:, 0])
-        targets = [None] * n_dots
+        targets = [None] * N_STARS
         for i, j in zip(np.argsort(dot_angles), np.argsort(fig_angles)):
             targets[i] = figure[j]
         self.play(
@@ -115,12 +125,20 @@ class LogoWaveLoop(Scene):
             )
         )
         self.wait(0.8)
-        self.play(Rotate(dots, angle=0.4, run_time=4.0))
+        # spin-up with constant angular acceleration: speed ramps linearly
+        # from SPIN_STARTING_SPEED to SPIN_ENDING_SPEED (rev/s), so the total
+        # angle is the average speed times the duration
+        spin_angle = (SPIN_STARTING_SPEED + SPIN_ENDING_SPEED) / 2 * SPIN_DURATION * TAU
+        spin_rate = lambda s: (
+            2 * SPIN_STARTING_SPEED * s
+            + (SPIN_ENDING_SPEED - SPIN_STARTING_SPEED) * s**2
+        ) / (SPIN_STARTING_SPEED + SPIN_ENDING_SPEED)
+        self.play(Rotate(dots, angle=spin_angle, run_time=SPIN_DURATION, rate_func=spin_rate))
 
         # --- 5. dash to the center ---
         center_targets = [
             ORIGIN + np.array([rng.uniform(-0.15, 0.15), rng.uniform(-0.15, 0.15), 0])
-            for _ in range(n_dots)
+            for _ in range(N_STARS)
         ]
         self.play(
             *[d.animate.move_to(t) for d, t in zip(dots, center_targets)],
@@ -154,7 +172,7 @@ class LogoWaveLoop(Scene):
         loop_dots = VGroup(
             *[dots[i].copy().move_to(ORIGIN + np.array([
                 rng.uniform(-0.15, 0.15), rng.uniform(-0.15, 0.15), 0
-            ])) for i in range(n_dots)]
+            ])) for i in range(N_STARS)]
         )
         swirl = np.argsort(np.arctan2(positions[:, 1], positions[:, 0]))
         self.play(
