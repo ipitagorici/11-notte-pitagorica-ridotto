@@ -12,3 +12,13 @@ class Bouba(Scene):
 
 
         self.wait(5)
+
+class Kiki(Scene):
+    def construct(self) -> None:
+        kiki = ImageMobject("imgs/kiki.png")\
+            .scale(2)
+            
+        self.play(FadeIn(kiki))
+
+
+        self.wait(5)
