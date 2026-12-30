@@ -5,7 +5,7 @@ from manim.scene.scene import Scene
 
 class Uznadze(Scene):
     def construct(self) -> None:
-        uznadze = ImageMobject("imgs/uznadze.png")\
+        uznadze = ImageMobject("assets/imgs/uznadze.png")\
             .scale(2)
             
         self.play(FadeIn(uznadze))

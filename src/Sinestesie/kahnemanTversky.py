@@ -6,10 +6,10 @@ from manim.scene.scene import Scene
 
 class KahnemanTversky(Scene):
     def construct(self) -> None:
-        kahneman = ImageMobject("imgs/kahneman.png")\
+        kahneman = ImageMobject("assets/imgs/kahneman.png")\
             .scale(2)\
             .shift(LEFT*2)
-        tversky = ImageMobject("imgs/tversky.png")\
+        tversky = ImageMobject("assets/imgs/tversky.png")\
             .scale(2)\
             .shift(RIGHT*2)
 

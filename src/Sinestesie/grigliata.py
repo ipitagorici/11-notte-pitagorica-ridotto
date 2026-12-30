@@ -5,7 +5,7 @@ from manim.scene.scene import Scene
 
 class Grigliata(Scene):
     def construct(self) -> None:
-        grigliata = ImageMobject("imgs/grigliata.png")\
+        grigliata = ImageMobject("assets/imgs/grigliata.png")\
             .scale(2)
             
         self.play(FadeIn(grigliata))

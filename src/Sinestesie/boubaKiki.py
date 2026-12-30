@@ -5,7 +5,7 @@ from manim.scene.scene import Scene
 
 class Bouba(Scene):
     def construct(self) -> None:
-        bouba = ImageMobject("imgs/bouba.png")\
+        bouba = ImageMobject("assets/imgs/bouba.png")\
             .scale(2)
             
         self.play(FadeIn(bouba))
@@ -15,7 +15,7 @@ class Bouba(Scene):
 
 class Kiki(Scene):
     def construct(self) -> None:
-        kiki = ImageMobject("imgs/kiki.png")\
+        kiki = ImageMobject("assets/imgs/kiki.png")\
             .scale(2)
             
         self.play(FadeIn(kiki))
