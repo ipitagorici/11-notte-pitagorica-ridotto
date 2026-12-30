@@ -52,7 +52,7 @@ def pythagorean_points(rng, n):
     return points
 
 
-class LogoWaveLoop(Scene):
+class Intro(Scene):
     """Pre-show loop: dots appear in a wave, drift and sparkle, form a
     Pythagorean figure, spin it up, dash to the center and explode into
     the logo, which then dissolves back into dots at the starting
