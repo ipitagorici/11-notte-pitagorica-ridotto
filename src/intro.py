@@ -62,7 +62,7 @@ class Intro(Scene):
         N_STARS = 300
         STARS_APPEARANCE_DURATION = 15.0
         SPIN_STARTING_SPEED = 0.1  # revolutions per second
-        SPIN_ENDING_SPEED = 3.0    # revolutions per second
+        SPIN_ENDING_SPEED = 3.0  # revolutions per second
         SPIN_DURATION = 10.0
         MOVING_DURATION = 15.0
 
@@ -76,7 +76,9 @@ class Intro(Scene):
             [-frame_x, -frame_y, 0], [frame_x, frame_y, 0], size=(N_STARS, 3)
         )
         palette = [YELLOW_C, GOLD_C, BLUE_C, TEAL_C, WHITE]
-        dots = VGroup(*[Dot(p, radius=float(rng.uniform(0.03, 0.065))) for p in positions])
+        dots = VGroup(
+            *[Dot(p, radius=float(rng.uniform(0.03, 0.065))) for p in positions]
+        )
         for d in dots:
             d.set_color(palette[rng.integers(len(palette))])
 
@@ -130,10 +132,15 @@ class Intro(Scene):
         # angle is the average speed times the duration
         spin_angle = (SPIN_STARTING_SPEED + SPIN_ENDING_SPEED) / 2 * SPIN_DURATION * TAU
         spin_rate = lambda s: (
-            2 * SPIN_STARTING_SPEED * s
-            + (SPIN_ENDING_SPEED - SPIN_STARTING_SPEED) * s**2
-        ) / (SPIN_STARTING_SPEED + SPIN_ENDING_SPEED)
-        self.play(Rotate(dots, angle=spin_angle, run_time=SPIN_DURATION, rate_func=spin_rate))
+            (
+                2 * SPIN_STARTING_SPEED * s
+                + (SPIN_ENDING_SPEED - SPIN_STARTING_SPEED) * s**2
+            )
+            / (SPIN_STARTING_SPEED + SPIN_ENDING_SPEED)
+        )
+        self.play(
+            Rotate(dots, angle=spin_angle, run_time=SPIN_DURATION, rate_func=spin_rate)
+        )
 
         # --- 5. dash to the center ---
         center_targets = [
@@ -147,19 +154,27 @@ class Intro(Scene):
         )
 
         # --- explosion ---
-        ring = Circle(radius=0.3, color=WHITE, stroke_width=6).set_fill(WHITE, opacity=0.15)
+        ring = Circle(radius=0.3, color=WHITE, stroke_width=6).set_fill(
+            WHITE, opacity=0.15
+        )
         n_particles = 70
-        particles = VGroup(*[Dot(ORIGIN, radius=0.045, color=WHITE) for _ in range(n_particles)])
+        particles = VGroup(
+            *[Dot(ORIGIN, radius=0.045, color=WHITE) for _ in range(n_particles)]
+        )
         angles = rng.uniform(0, TAU, n_particles)
         distances = rng.uniform(1.5, 4.5, n_particles)
         destinations = [
-            np.array([np.cos(a) * d, np.sin(a) * d, 0]) for a, d in zip(angles, distances)
+            np.array([np.cos(a) * d, np.sin(a) * d, 0])
+            for a, d in zip(angles, distances)
         ]
         self.play(
             FadeOut(dots, scale=0.3),
             ring.animate.scale(14).set_stroke(opacity=0).set_fill(opacity=0),
             Flash(ORIGIN, line_length=0.5, flash_radius=1.0, color=WHITE, num_lines=16),
-            *[p.animate.move_to(dest).set_opacity(0) for p, dest in zip(particles, destinations)],
+            *[
+                p.animate.move_to(dest).set_opacity(0)
+                for p, dest in zip(particles, destinations)
+            ],
             run_time=1.0,
         )
 
@@ -170,9 +185,15 @@ class Intro(Scene):
         # --- 6. loop-out: logo dissolves into dots swirling back out
         #        to the starting positions, which then fade -> empty screen ---
         loop_dots = VGroup(
-            *[dots[i].copy().move_to(ORIGIN + np.array([
-                rng.uniform(-0.15, 0.15), rng.uniform(-0.15, 0.15), 0
-            ])) for i in range(N_STARS)]
+            *[
+                dots[i]
+                .copy()
+                .move_to(
+                    ORIGIN
+                    + np.array([rng.uniform(-0.15, 0.15), rng.uniform(-0.15, 0.15), 0])
+                )
+                for i in range(N_STARS)
+            ]
         )
         swirl = np.argsort(np.arctan2(positions[:, 1], positions[:, 0]))
         self.play(
