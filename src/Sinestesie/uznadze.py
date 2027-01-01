@@ -11,9 +11,9 @@ from manim.scene.scene import Scene
 class Uznadze(Scene):
     def construct(self) -> None:
         uzandze_name = Tex("Dimitri Uzandze", font_size=100, color=BLUE).to_edge(UP)
-        uzandze_period = Text("1886-1950", font_size=35, slant=ITALIC, color=YELLOW).next_to(
-            uzandze_name, DOWN
-        )
+        uzandze_period = Text(
+            "1886-1950", font_size=35, slant=ITALIC, color=YELLOW
+        ).next_to(uzandze_name, DOWN)
         uzandze = ImageMobject("assets/imgs/uznadze.png").scale(1.5).to_edge(DOWN)
         uzandze.shift(DOWN * uzandze.height * 2)
 
