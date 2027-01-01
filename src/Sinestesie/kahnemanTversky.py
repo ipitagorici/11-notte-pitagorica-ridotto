@@ -1,3 +1,4 @@
+from custom_mobjects.palette import BLUE, YELLOW
 from manim.animation.creation import Write
 from manim.constants import DOWN, ITALIC, LEFT, RIGHT, UP
 from manim.mobject.mobject import Group
@@ -9,16 +10,16 @@ from manim.scene.scene import Scene
 
 class KahnemanTversky(Scene):
     def construct(self) -> None:
-        kahneman_name = Tex("Daniel Kahneman", font_size=80).to_edge(UP)
-        kahneman_period = Text("1934-2024", slant=ITALIC, font_size=25).next_to(
+        kahneman_name = Tex("Daniel Kahneman", font_size=80, color=BLUE).to_edge(UP)
+        kahneman_period = Text("1934-2024", slant=ITALIC, font_size=25, color=YELLOW).next_to(
             kahneman_name, DOWN
         )
         kahneman = ImageMobject("assets/imgs/kahneman.png").scale(1)
         kahneman.shift(DOWN * kahneman.height * 2)
         kahneman_group = Group(kahneman_name, kahneman_period, kahneman)
 
-        tversky_name = Tex("Amos Tversky", font_size=80).to_edge(UP).to_edge(RIGHT)
-        tversky_period = Text("1937-1996", slant=ITALIC, font_size=25).next_to(
+        tversky_name = Tex("Amos Tversky", font_size=80, color=BLUE).to_edge(UP).to_edge(RIGHT)
+        tversky_period = Text("1937-1996", slant=ITALIC, font_size=25, color=YELLOW).next_to(
             tversky_name, DOWN
         )
         tversky = ImageMobject("assets/imgs/tversky.png").scale(0.75).to_edge(RIGHT)
