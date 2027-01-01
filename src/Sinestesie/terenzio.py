@@ -1,6 +1,5 @@
-from manim.constants import ITALIC
 from manim.animation.creation import Write
-from manim.constants import DOWN, UP
+from manim.constants import DOWN, ITALIC, UP
 from manim.mobject.text.tex_mobject import Tex
 from manim.mobject.text.text_mobject import Text
 from manim.mobject.types.image_mobject import ImageMobject

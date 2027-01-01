@@ -1,5 +1,5 @@
-from manim import *
 import numpy as np
+from manim import *
 
 
 def _square_corners(p, q, centroid):
