@@ -7,11 +7,11 @@ class Titles(Scene):
     the center and explode into a title card — title as h1, 'by' as h3,
     name+surname as h2."""
 
-    ENTRIES = [
+    ENTRIES = (
         ("Sinestesie", "Marco Cottignoli"),
         ("Comete", "Emanuele Parini"),
         ("La signora della Luna", "Nikolas Panterini"),
-    ]
+    )
 
     def play_logo_wave(self, rng):
         """Dots appear, dash to the center, then explode."""
